@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# PyCharm settings
+.idea/
+
+# Temporary debugging images
+debug_digit.png
+
+# Logs
+*.logs
+# Temporary test scripts
+test.py
+test2.py
+src/test.predictor.py
+
+# Temporary test image
+number.png
+src/number.png
