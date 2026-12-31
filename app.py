@@ -1,4 +1,3 @@
-
 import streamlit as st
 import numpy as np
 import cv2
@@ -101,6 +100,7 @@ with tab1:
         height=280,
         width=280,
         drawing_mode="freedraw",
+        return_image_data=True,
         key="digit_canvas"
     )
 
@@ -145,4 +145,3 @@ with tab2:
                 show_results(recognise_image(image))
         else:
             st.error("Could not read this image. Please upload another.")
-
