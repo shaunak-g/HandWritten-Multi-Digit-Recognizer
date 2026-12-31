@@ -1,13 +1,15 @@
 
 import joblib
 import numpy as np
+from pathlib import Path
 
-model = joblib.load("../model/digit_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "model" / "digit_model.pkl"
+
+model = joblib.load(MODEL_PATH)
 
 
 def predict_digit(arr):
-    """Return the predicted digit, confidence, and top three guesses."""
-
     probabilities = model.predict_proba(arr)[0]
 
     top_indices = np.argsort(probabilities)[-3:][::-1]
