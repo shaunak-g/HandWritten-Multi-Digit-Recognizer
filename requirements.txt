@@ -3,3 +3,5 @@ Pillow
 opencv-python
 scikit-learn
 joblib
+streamlit
+streamlit-drawable-canvas
