@@ -17,22 +17,27 @@ st.title("✍️ Handwritten Number Recognizer")
 st.write("Draw a number or upload an image to recognise handwritten digits.")
 
 
+
+
 def recognise_image(image):
-    # Convert to grayscale if needed
+
+    # Convert image to grayscale if needed
     if len(image.shape) == 3:
         image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
 
-    # Convert to white digits on black background
+    # Convert to binary image
     _, thresh = cv2.threshold(
-        image, 20, 255, cv2.THRESH_BINARY
+        image, 127, 255, cv2.THRESH_BINARY
     )
 
+    # Find external contours
     contours, _ = cv2.findContours(
         thresh,
         cv2.RETR_EXTERNAL,
         cv2.CHAIN_APPROX_SIMPLE
     )
 
+    # Sort digits from left to right
     contours = sorted(
         contours,
         key=lambda c: cv2.boundingRect(c)[0]
@@ -41,12 +46,15 @@ def recognise_image(image):
     results = []
 
     for contour in contours:
+
         x, y, w, h = cv2.boundingRect(contour)
 
-        if w < 5 or h < 5:
+        # Ignore very small components
+        if w < 5 or h < 10:
             continue
 
         digit = thresh[y:y+h, x:x+w]
+
         arr = prepare_digit(digit)
 
         predicted, confidence, alternatives = predict_digit(arr)
