@@ -1,69 +1,92 @@
 # Handwritten Multi-Digit Recognizer
 
-A Python desktop application that recognizes handwritten numbers drawn on a canvas.
+A machine-learning application that recognizes handwritten multi-digit numbers from a drawing canvas or an uploaded image. The project uses OpenCV for image processing and digit segmentation, and an MLP classifier trained on MNIST to predict each digit.
+
+## Live Demo
+
+**Try the app:** [Handwritten Multi-Digit Recognizer](https://handwritten-multi-digit-recognizer-epbddhmmtwwxvjxvpqubff.streamlit.app/)
 
 ## Features
 
-- Draw digits using a Tkinter interface
-- Recognize multi-digit numbers using OpenCV contour detection
-- Classify digits using an MLP neural network trained on MNIST
-- Display per-digit confidence scores
-- Save drawings as PNG images
-- Clear the canvas and make new predictions
+- Draw handwritten digits directly in the Streamlit app.
+- Upload an image containing handwritten numbers.
+- Detect and segment individual digits using OpenCV contour detection.
+- Classify each digit using an MLP neural network trained on MNIST.
+- Display the recognized multi-digit number.
+- Preprocess input images to match the MNIST model's 28 × 28 format.
 
 ## Technologies
 
-Python, Tkinter, OpenCV, NumPy, Pillow, Scikit-learn and MNIST.
+- Python
+- Streamlit
+- streamlit-drawable-canvas
+- OpenCV
+- NumPy
+- Pillow
+- scikit-learn
+- MNIST
+- joblib
 
 ## Project Structure
 
 ```text
-ImageToBytes/
+HandWritten-Multi-Digit-Recognizer/
+├── app.py
 ├── model/
 │   └── digit_model.pkl
-├── screenshots/
 ├── src/
 │   ├── draw.py
 │   ├── predictor.py
 │   ├── segmentation.py
 │   ├── train.py
 │   └── utils.py
-├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## Installation
+## Run Locally
 
 Python 3.10 or 3.11 is recommended.
 
-Install dependencies:
+1. Clone the repository:
 
-```bash
-python -m pip install -r requirements.txt
-```
+   ```bash
+   git clone https://github.com/shaunak-g/HandWritten-Multi-Digit-Recognizer.git
+   cd HandWritten-Multi-Digit-Recognizer
+   ```
 
-## Run
+2. Install the dependencies:
 
-From the project root:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-```bash
-python src/draw.py
-```
+3. Start the Streamlit app:
 
-The application loads the trained model from `model/digit_model.pkl`.
+   ```bash
+   streamlit run app.py
+   ```
+
+4. Open the local URL displayed in your terminal (usually `http://localhost:8501`).
 
 ## How It Works
 
-1. Draw handwritten digits on the canvas.
-2. OpenCV identifies separate digit contours.
-3. Each digit is resized and centered into a 28 × 28 image.
-4. The trained MLP predicts each digit.
-5. The application displays the resulting number and confidence scores.
+1. The user draws digits or uploads an image.
+2. The input image is converted into a suitable binary representation.
+3. OpenCV detects digit contours and orders them from left to right.
+4. Each digit is cropped, resized while preserving its aspect ratio, placed on a 28 × 28 canvas, and centered.
+5. The preprocessed digit is passed to the trained MLP classifier.
+6. The predicted digits are combined to form the recognized number.
+
+## Model
+
+The classifier is an `MLPClassifier` from scikit-learn, trained on the MNIST handwritten digit dataset. The trained model is stored in `model/digit_model.pkl` and loaded for inference.
 
 ## Limitations
 
-Touching digits and unusual handwriting may affect segmentation and prediction. Confidence scores are model estimates, not guarantees of correctness.
+- Touching or overlapping digits can make segmentation difficult.
+- Unusual handwriting, image quality, and inconsistent spacing may affect predictions.
+- Predictions are model estimates and are not guaranteed to be correct.
 
 ## Author
 
